@@ -5,7 +5,7 @@
 **Público desta LP:** mães e pais de crianças, do recém-nascido ao adolescente
 
 Landing page única, tráfego pago. A LP de adultos e idosos vive em repositório
-separado (`humanos-care-lp-adultos`).
+separado (https://github.com/AK-Media-LPs/humanos-care-lp-adultos).
 
 ## Stack
 
