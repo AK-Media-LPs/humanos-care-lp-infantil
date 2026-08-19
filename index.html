@@ -47,8 +47,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <div data-progress="" aria-hidden="true" style="position:fixed;top:0;left:0;right:0;height:3px;background:#1466DC;transform:scaleX(0);transform-origin:left center;z-index:60"></div>
 
-<div data-bee-layer="" aria-hidden="true" style="position: fixed; inset: 0; pointer-events: none; z-index: 45; overflow: visible">
-  <svg data-bee="" viewBox="0 0 66 52" width="54" height="43" fill="none" style="position:absolute;left:0;top:0;transform:translate(70vw,46vh) translate(-50%,-50%);filter:drop-shadow(0 6px 12px rgba(10,14,34,0.22))">
+<div data-bee-layer="" aria-hidden="true" style="position: fixed; inset: 0; pointer-events: none; z-index: 45; overflow: visible; background: none; will-change: transform">
+  <svg data-bee="" viewBox="-14 -14 94 80" width="77" height="65" fill="none" style="position:absolute;left:0;top:0;overflow:visible;background:none;transform:translate3d(70vw,46vh,0) translate(-50%,-50%);will-change:transform,opacity;backface-visibility:hidden">
     <defs><clipPath id="beeBodyClip"><ellipse cx="34" cy="30" rx="20" ry="14"></ellipse></clipPath></defs>
     <ellipse data-wing="" cx="27" cy="13" rx="13" ry="9" fill="#FFFFFF" fill-opacity="0.66" stroke="#1E2450" stroke-opacity="0.5" stroke-width="1.4" style="transform-box:fill-box;transform-origin:33px 20px;animation:hcWingL .22s ease-in-out infinite"></ellipse>
     <ellipse data-wing="" cx="40" cy="13" rx="13" ry="9" fill="#FFFFFF" fill-opacity="0.66" stroke="#1E2450" stroke-opacity="0.5" stroke-width="1.4" style="transform-box:fill-box;transform-origin:33px 20px;animation:hcWingR .22s ease-in-out infinite"></ellipse>
@@ -1202,7 +1202,7 @@ class Component extends DCLogic {
     const noMo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (bee && beeLayer && noMo) {
       beeLayer.style.zIndex = '2';
-      bee.style.transform = 'translate(86vw,22vh) translate(-50%,-50%)';
+      bee.style.transform = 'translate3d(86vw,22vh,0) translate(-50%,-50%)';
     } else if (bee && beeLayer) {
       const sc = document.scrollingElement || document.documentElement;
       let cx = window.innerWidth * 0.72, cy = window.innerHeight * 0.34;
@@ -1243,7 +1243,7 @@ class Component extends DCLogic {
       const lane = () => {
         const vw = window.innerWidth;
         if (lanes && lanesAt === vw) return lanes;
-        const beeW = 56 * (vw < 1280 ? 0.62 : 0.94) + 8;
+        const beeW = 77 * (vw < 1280 ? 0.62 : 0.94) + 8;
         const cr = container ? container.getBoundingClientRect() : { left: 16, right: vw - 16 };
         const gapL = cr.left, gapR = vw - cr.right;
         const okL = gapL >= beeW, okR = gapR >= beeW;
@@ -1289,7 +1289,7 @@ class Component extends DCLogic {
             }
           } else this._beeWait = 0;
           this._beeDocY += (this._beeGoal - this._beeDocY) * 0.005; // travessia bem lenta, sem pressa
-          const hw = 54 * sc0 / 2 + 4, hh2 = 43 * sc0 / 2 + 4;
+          const hw = 77 * sc0 / 2 + 2, hh2 = 65 * sc0 / 2 + 2;
           // onde há corredor de respiro (desktop), ela passeia nele e troca de lado devagar;
           // sem corredor (celular), usa a largura toda — o corpo é pequeno e não atrapalha
           let fx;
@@ -1307,7 +1307,7 @@ class Component extends DCLogic {
           // vertical acompanha o documento sem atraso: durante o scroll ela desliza junto com a página
           cy = Math.max(-hh2, Math.min(vh + hh2, this._beeDocY + drift - st));
           const frot = Math.max(-10, Math.min(10, Math.sin(w * 0.4) * 6));
-          bee.style.transform = `translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px) translate(-50%,-50%) rotate(${frot.toFixed(1)}deg) scaleX(${(face * sc0).toFixed(3)}) scaleY(${sc0})`;
+          bee.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0) translate(-50%,-50%) rotate(${frot.toFixed(1)}deg) scaleX(${(face * sc0).toFixed(3)}) scaleY(${sc0})`;
           requestAnimationFrame(loop);
           return;
         }
@@ -1321,7 +1321,7 @@ class Component extends DCLogic {
           const dy = Math.sin(w * 0.94 + 0.6) * 7 + Math.cos(w * 0.36) * 5;
           const rot = -6 + Math.sin(w * 0.52 + 0.9) * 7;
           const br = sc0 * (1 + Math.sin(w * 0.68) * 0.035);
-          bee.style.transform = `translate(${(ln.park.x + dx).toFixed(1)}px,${(ln.park.y + dy).toFixed(1)}px) translate(-50%,-50%) rotate(${rot.toFixed(1)}deg) scale(${br.toFixed(3)})`;
+          bee.style.transform = `translate3d(${(ln.park.x + dx).toFixed(1)}px,${(ln.park.y + dy).toFixed(1)}px,0) translate(-50%,-50%) rotate(${rot.toFixed(1)}deg) scale(${br.toFixed(3)})`;
           requestAnimationFrame(loop);
           return;
         }
@@ -1355,13 +1355,13 @@ class Component extends DCLogic {
         const nx = cx + (tx + push - cx) * ease, ny = cy + (ty - cy) * ease;
         const dx = nx - cx, dy = ny - cy;
         if (dx > 0.3) face = 1; else if (dx < -0.3) face = -1;
-        const half = (56 * sc0) / 2 + 4;
-        const halfV = (43 * sc0) / 2 + 4;
+        const half = (77 * sc0) / 2 + 2;
+        const halfV = (65 * sc0) / 2 + 2;
         cx = Math.max(half, Math.min(vw - half, nx));
         cy = Math.max(halfV, Math.min(vh - halfV, ny));
         // desvio: testa o corpo inteiro (não só o centro) contra o conteúdo
         if ((frame++ % 3) === 0) {
-          const half = (56 * sc0) / 2 + 4;
+          const half = (77 * sc0) / 2 + 2;
           push = 0;
           for (const dx of [-half, 0, half]) {
             const el = document.elementFromPoint(Math.min(vw - 2, Math.max(2, cx + dx)), Math.min(vh - 2, Math.max(2, cy)));
@@ -1373,7 +1373,7 @@ class Component extends DCLogic {
           }
         }
         const s = sc0;
-        bee.style.transform = `translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px) translate(-50%,-50%) rotate(${Math.max(-16, Math.min(16, dy * 1.1)).toFixed(1)}deg) scaleX(${(face * s).toFixed(3)}) scaleY(${s.toFixed(3)})`;
+        bee.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0) translate(-50%,-50%) rotate(${Math.max(-16, Math.min(16, dy * 1.1)).toFixed(1)}deg) scaleX(${(face * s).toFixed(3)}) scaleY(${s.toFixed(3)})`;
         requestAnimationFrame(loop);
       };
       loop();
