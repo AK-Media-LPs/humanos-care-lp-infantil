@@ -16,8 +16,8 @@ HTML e CSS puros. O JavaScript é escrito à mão e serve apenas às animações
 index.html      página (design aprovado no Claude Design)
 support.js      runtime que renderiza o template do index.html
 vercel.json     clean URLs + cache de assets
-favicon.svg     favicon principal (+ PNGs 32/192/512 e apple-touch-icon)
-assets/         logos, símbolo da marca, fotos da clínica, mapa
+assets/         logos, símbolo da marca, fotos da clínica, mapa e favicon
+                (favicon.svg, favicon-512.png, apple-touch-icon.png)
 README.md       documentação de design que veio da exportação
 ```
 
